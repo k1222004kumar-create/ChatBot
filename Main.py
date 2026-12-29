@@ -12,12 +12,21 @@ if not api_key:
 # Connect to Gemini
 client = genai.Client(api_key=api_key)
 
-# Send first message
-response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents="Hello Gemini! Introduce yourself."
-)
+# Start a chat session so Gemini remembers the conversation
+chat = client.chats.create(model="gemini-3.5-flash-lite")
 
-# Display response
 print("========== GEMINI AI CHATBOT ==========")
-print(response.text)
+print("Type your message below. Type 'exit' or 'quit' to stop.\n")
+
+while True:
+    user_input = input("You: ").strip()
+
+    if user_input.lower() in ["exit", "quit"]:
+        print("Gemini: Catch you later!")
+        break
+
+    if not user_input:
+        continue
+
+    response = chat.send_message(user_input)
+    print(f"\nGemini: {response.text}\n")
